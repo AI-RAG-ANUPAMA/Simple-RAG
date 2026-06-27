@@ -1,0 +1,421 @@
+[
+  {
+    "question_id": 1,
+    "question": "Am I allowed to accept payments on my site while my Wix Payments account is still being verified?",
+    "answer": "You can start accepting payments on your site using Wix Payments almost immediately, but your account needs to be fully activated after identity verification.",
+    "article_ids": [
+      "88f6b5848f6f662d7fe9d69f2708f00c75067894320261c58578ad0ed732baa9",
+      "49d9e88fadbf11fa4e685c847590078ff9394c2fe7566094f504f53ca4aca465"
+    ]
+  },
+  {
+    "question_id": 2,
+    "question": "I'm looking to purchase the yearly premium plan for $17.00, which comes with a free domain for one year. However, the voucher isn�t appearing at checkout. Should I complete the purchase first for the voucher to become available for activation?",
+    "answer": "You should complete the purchase first for the voucher to become available for activation.",
+    "article_ids": [
+      "06535db983ea0ffe0214af14497a1d158f279d92c92f211e87b8820aa95dbe43"
+    ]
+  },
+  {
+    "question_id": 3,
+    "question": "I�d like to know the cost of upgrading my email plan.",
+    "answer": "To upgrade your email marketing plan, the cost will depend on the specific plan you choose, which is determined by the number of emails you plan to send per month and any additional features you're interested in. You can compare the different plans to see which one works best for your business.",
+    "article_ids": [
+      "bb528ecfbf28534c702f7e30e97e1709741bb421299f376de6cb2bc8d8226fc4",
+      "de6e96935f0b3321cf29416ec164482247b5035f1d2e12b36e203be8126ca8b8"
+    ]
+  },
+  {
+    "question_id": 4,
+    "question": "I want to know if the Wix store feature can be used to sell services, not just physical products.",
+    "answer": "Wix Stores can be used to sell not only physical products but also digital products. There's no mention of services in the provided context, but since digital products are mentioned, it implies that you can sell intangible items, which might include services, depending on how they're categorized.",
+    "article_ids": [
+      "8ca79010e150c6c3a069d4a6c8e9ceacbd358cf2c75fe6ec5bbd229de3881aae",
+      "a513a215c1798f329293330cb5f5e975a18978954b5ee27d84441e029f900d51"
+    ]
+  },
+  {
+    "question_id": 5,
+    "question": "How can I apply discounts to my service prices when customers purchase a plan?",
+    "answer": "You can apply discounts by adding perks under the \"Tell customers what the main features are\" section when creating a plan. For example, you can add \"First month free\" as a perk to apply a discount to your service prices when customers purchase a plan.",
+    "article_ids": [
+      "8cc75fbcc571336d1ef1768e7727bd9d1e6c1333f22eeb5366232b9a1a066418",
+      "3407d197c71652bee58835ba148794a8be7e70cf9e25c599044b823c82db29fd"
+    ]
+  },
+  {
+    "question_id": 6,
+    "question": "I�m trying to reorder the items in a CMS collection on my Wix site, but the suggested steps didn�t work for me?",
+    "answer": "You may want to try using the sorting function in your dataset settings to reorder the items in your CMS collection. This involves choosing a field to sort by, such as a specific product name, price, or date.",
+    "article_ids": [
+      "b254fcee6b0ae875da5b74071a0d306ab6eabd8ec17634d257638716fb529809",
+      "3e67c7354f82374d09126f1c6dbbd0cc6faf8b4f4ffda2f9dd8dd941a94900ce"
+    ]
+  },
+  {
+    "question_id": 7,
+    "question": "How can I sync the hotel app with my calendar�s iCal link so visitors can book available dates on my website?",
+    "answer": "To sync the hotel app with your calendar's iCal link, locate your iCal URL, go to your dashboard, click the Hotels tab, expand the Reservations tab, select iCal, choose a room type, paste the iCal URL into the URL field, and click Save. Optional: add another room type by clicking Add Calendar and pasting the iCal URL. Note that a separate iCal URL is required for each room type.",
+    "article_ids": [
+      "5f02fc2f8937d16a4d8cdca47da36ae34429e0b279fb0cc56af72e2d91991a28"
+    ]
+  },
+  {
+    "question_id": 8,
+    "question": "I�m trying to verify my domain with Google Workspace by adding a TXT record to my domain�s DNS settings. Since my domain is connected to Wix via pointing, what should I do next?",
+    "answer": "Since your domain is connected to Wix via pointing, you don't need to add the TXT record to your domain's DNS settings directly. You can simply add the TXT record to your Wix DNS settings, which will then point to your domain's DNS settings.",
+    "article_ids": [
+      "65806b123ff355cef16c8abe4301f1df982e2c3bddcd33b81ed446b92a79e336"
+    ]
+  },
+  {
+    "question_id": 9,
+    "question": "I no longer have access to my old email address to reset my password, but I do have a recovery phone number linked to my Wix account.",
+    "answer": "If you no longer have access to your old email address but have a recovery phone number, you can fill out the Wix Account Recovery form to change your email address.",
+    "article_ids": [
+      "e9366441d1e037a1470c9bad57455dbadc24db0ca931791edd0f3b026ea6a58f"
+    ]
+  },
+  {
+    "question_id": 10,
+    "question": "I need to add funds to my Wix Payments account to process a refund. Can you explain how to do this?",
+    "answer": "To add funds to your Wix Payments account and process a refund, follow these steps: \n\n1. From your site's dashboard, select the payment to refund.\n2. Click Refund and proceed to enter the refund amount.\n3. If you need to add funds, click Add Funds & Complete Refund.\n4. Enter your credit / debit card details.\n5. Click Add Funds & Complete Refund to complete the process.\n\nYou can also follow these steps on the Wix app by tapping on the payment to refund and then tapping Refund.",
+    "article_ids": [
+      "c8a54de5b540e9832be6e6468b5e498d532df9ea6af16ae83fcdcd15647e4c73"
+    ]
+  },
+  {
+    "question_id": 11,
+    "question": "I need to change my domain name to one that doesn�t include �DBT� due to legal reasons.",
+    "answer": "To change your domain name, you will need to disconnect the current domain and connect a new one. This involves updating the primary domain to the new one. First, log in to your domain host's account and find the section for DNS records. Update the A Record and CNAME Record with the correct information. After updating these records, your domain will be connected to the new primary domain.",
+    "article_ids": [
+      "9fc70d88423ae68403ccb81a8aac36ddb5fd9a7ac9d57c35ba163e3dcb841417"
+    ]
+  },
+  {
+    "question_id": 12,
+    "question": "How long does it take for my products to appear in a Wix Google Ads campaign?",
+    "answer": "Products can appear in a Wix Google Ads campaign within a few hours after setting up the campaign, but it may take up to 24 hours for the campaign to be fully active and for products to start appearing.",
+    "article_ids": [
+      "0a229edfd466b96f849627494fb95e837c7c603cb7fdc5faeadef815a4d24804",
+      "1d9d696fc7b02666984ce70a49e3b106ce8bf6f4fefe351d2cd4d1ec98253aac"
+    ]
+  },
+  {
+    "question_id": 13,
+    "question": "I need to find out how to rearrange the order of my products.",
+    "answer": "To rearrange the order of your products, go to the Categories tab in your site's dashboard, select the relevant category, click and drag the products to change the order, and then click Save.",
+    "article_ids": [
+      "b254fcee6b0ae875da5b74071a0d306ab6eabd8ec17634d257638716fb529809"
+    ]
+  },
+  {
+    "question_id": 14,
+    "question": "I need to find out if additional information is required to complete the Wix payment verification for my individual account.",
+    "answer": "To complete the Wix payment verification for your individual account, you will need to enter your business bank account's details and upload a color copy of a statement or other document from your bank to verify your bank details. You'll also need to accept Wix Payments' terms of service and service fees. Additionally, ensure that your personal and company information is written correctly to meet the verification requirements.",
+    "article_ids": [
+      "11e6ff65a8bb2f65b29f9d2726561da8f5de81543fe3000fe40668f383c88489"
+    ]
+  },
+  {
+    "question_id": 15,
+    "question": "Do I need to submit more information for my Wix Payments business account verification?",
+    "answer": "When required, you need to submit a document that proves the validity and ownership of the Business Number during registration, and if required, you need to upload a color copy of a statement, or other document from your bank, to verify your bank details.",
+    "article_ids": [
+      "11e6ff65a8bb2f65b29f9d2726561da8f5de81543fe3000fe40668f383c88489"
+    ]
+  },
+  {
+    "question_id": 16,
+    "question": "I forgot to renew my Premium Business plan, and now the subscription has disappeared from my account. I want to buy a new Premium plan for my site; how do I do that?",
+    "answer": "First, go to the Upgrades page and select a new Premium plan for your site.",
+    "article_ids": [
+      "89e39fdcca5874eb36d1ac6e359aad2cd93b601cac1cf7b8743449ff7893ead8",
+      "da2dea4c3119a1a60712c89c0a28e6364574434e36bf8a40621a5f4af08da9a8"
+    ]
+  },
+  {
+    "question_id": 17,
+    "question": "What steps can I take to recover deleted products?",
+    "answer": "Unfortunately, it is not possible to restore a deleted product. However, you can consider hiding products as a temporary solution to remove them from your store.",
+    "article_ids": [
+      "f353775648c196649a0cf3bf26ddea340192587efe7c0813b798325f1c412d9f",
+      "0d6bacf2646098a55162336b12fc8eeb56c6618febc7ad94a9c7d5d9bb71ba3f"
+    ]
+  },
+  {
+    "question_id": 18,
+    "question": "What steps should I follow to recover the selected projects in my Wix collection?",
+    "answer": "To recover the selected projects in your Wix collection, follow these steps: \n\n1. Access your CMS backups, which contain archived copies of all your collections.\n2. Choose the backup that contains the desired collections, including the selected projects you want to recover.\n3. Select the collections you want to recover, which can be all or only specific collections.\n4. Restore the selected collections from the chosen backup, which will override any changes made to those collections after the backup date.\n5. All fields, content, structure, and settings of the restored collections will be reverted to the saved version in the backup.",
+    "article_ids": [
+      "0d6bacf2646098a55162336b12fc8eeb56c6618febc7ad94a9c7d5d9bb71ba3f",
+      "13ae20110f373b7614a4594a0b47cd190eaecba13c74138551ee24f682b43f08"
+    ]
+  },
+  {
+    "question_id": 19,
+    "question": "What�s the process for automating a birthday email to clients that offers a free class?",
+    "answer": "To automate a birthday email offering a free class, first, create a contacts segment that groups contacts by birthday. Then, create an automation using the Segments trigger set to trigger when a contact enters your birthday segment. You can then customize an automated email to offer a free class on the contact's birthday, following the process outlined in the Wix Forms article for creating automated responses.",
+    "article_ids": [
+      "f3dbc14fb416feb03a8bcf6c1712d81cda4c6febe412e6acdfd8f471ed79adf8",
+      "c767f27f3884550a922260527f188d9b32ded399a5f36d4f0b060253348764ed"
+    ]
+  },
+  {
+    "question_id": 20,
+    "question": "How can I change my business structure from a sole proprietorship to an LLC so I can use an EIN",
+    "answer": "It is not possible to switch between business types once you select one, according to the \"Completing Your Wix Payments Account Setup\" article. This means you cannot change your business structure from a sole proprietorship to an LLC.",
+    "article_ids": [
+      "11e6ff65a8bb2f65b29f9d2726561da8f5de81543fe3000fe40668f383c88489",
+      "49d9e88fadbf11fa4e685c847590078ff9394c2fe7566094f504f53ca4aca465"
+    ]
+  },
+  {
+    "question_id": 21,
+    "question": "How can I temporarily hide the quick action button from the mobile view since it hasn�t been configured yet?",
+    "answer": "Click the relevant page in the mobile Editor, click the More Actions icon, and then click Hide on mobile.",
+    "article_ids": [
+      "bd21131f1c6bf94859aa1162f8e4d7c1e91e5596a86e873f0a65a5b87dddfd58",
+      "1c468e44c3b2e17cc74bea4b83e6037bfd26c1b527d04f9641dd61c8fe54f551"
+    ]
+  },
+  {
+    "question_id": 22,
+    "question": "I need to track the status of chargeback #1124381935-1.",
+    "answer": "To track the status of a chargeback, go to your Payments in the site's dashboard, click the relevant payment, and then click Get Started. From there, click Dispute Chargeback under the chargeback's details.",
+    "article_ids": [
+      "a4bf9c1cccd5e7ae04d0fc890eaff145b933ab55a52c6cead06a9cd4caa8b6da",
+      "040613a5d53923efc2955eb8cfaf4573d7543dd0236bf90be63e40613359e4cf"
+    ]
+  },
+  {
+    "question_id": 23,
+    "question": "How can I update the og:image for my entire website to make sure the right image shows up when the link is shared on social media? Also, will this change impact how the image appears in emails or on Instagram?",
+    "answer": "To update the og:image for your entire website, you can set one og:image for every page on your site to reinforce your brand and provide a consistent sharing experience. To do this:\n\n- Click Upload Image to select or upload a new image.\n- Click Add to Page to save the image.\n- Publish your site.\n\nThis change will impact how the image appears on social media when links to your site are shared, and may also affect how the image appears in emails, depending on the email settings. However, the article does not specifically mention how the change will affect Instagram.",
+    "article_ids": [
+      "7a2109a7643cefe52eaad4779d868dd6fc845b8ab32bc8f131c4c63d53cb7456"
+    ]
+  },
+  {
+    "question_id": 24,
+    "question": "I received a manual payment through the pay button, but I can't view the payment history. How can I access it?",
+    "answer": "Click a payment to see more details about it, and a new page will be displayed offering the relevant information.",
+    "article_ids": [
+      "d487a621f0535cd8d7c717d614c18d36b49841066c8dd641967d05be5205b6c9"
+    ]
+  },
+  {
+    "question_id": 25,
+    "question": "What�s the best way to include a personalized name in my automated emails using dynamic values?",
+    "answer": "To include a personalized name in your automated emails, you can insert the dynamic value \"[Contact First Name]\" in the email text. This is demonstrated with an example in both the Email Marketing and Wix Bookings articles.",
+    "article_ids": [
+      "2b832f8ff9989b6dede601a3c6452990cb582aed046dabac16fbc38d73e65ffd",
+      "9b19fff16487d6d81f188358b3be7959490e4d7291d43c35a71c5bb8b86814bc"
+    ]
+  },
+  {
+    "question_id": 26,
+    "question": "How can I add delivery information to my product page?",
+    "answer": "To add delivery information to your product page, you will need to create a store product and then add delivery information to that product. However, the provided context does not contain detailed information on how to add delivery information to a product page.",
+    "article_ids": [
+      "3407d197c71652bee58835ba148794a8be7e70cf9e25c599044b823c82db29fd",
+      "4c851bd1efd1009bb75a387d406fb7914e906fda9016127529184916bd23aaf9"
+    ]
+  },
+  {
+    "question_id": 27,
+    "question": "I want to change the currency for my course.",
+    "answer": "The currency on your site does not necessarily need to match the currency in your course, however, changing the site's currency does not affect the currency of the course.",
+    "article_ids": [
+      "61ffa2b0a7c68212db74fe792ac05131ccc9a4b25309047f15b1d5f6f4bca55e"
+    ]
+  },
+  {
+    "question_id": 28,
+    "question": "How can I set the header background to turn black while scrolling in the Wix Editor?",
+    "answer": "To achieve the desired effect, follow the steps in the article 'Studio Editor: Adding Header Scroll Effects'. You can choose to make the header behave in a way that makes it noticeable, such as freezing it or making it move out of the way, and change the header background color on scroll.",
+    "article_ids": [
+      "26300cd857c9f66141d42e808c89f5d48534efcfb0c3392eae63a5245df92e8e",
+      "83dafaa7fb8598367f32ef2d9fb39c1aa49650ca2f64f1509f7823fc117b664a"
+    ]
+  },
+  {
+    "question_id": 29,
+    "question": "How can I build a custom sign-up form that connects directly to the members area of my website?",
+    "answer": "To build a custom sign-up form that connects directly to the members area of your website, follow these steps: \n\n1. Click on \"Signup (Default)\" and choose \"Custom Form\" from the dropdown under \"Which member signup form do your visitors see?\"\n2. Click \"Add to Site.\"\n3. Click on any element on the form to customize it. \n\nYou can then customize the form by adding elements such as buttons, images, and social share buttons, as well as changing and adding form fields.",
+    "article_ids": [
+      "1609e162350e7c1bb21e17a9e6a3b5e78a34d4dd9ff087188115313cb2d53d86"
+    ]
+  },
+  {
+    "question_id": 30,
+    "question": "I want to customize a booking form.",
+    "answer": "To customize a booking form, you can use the Wix Editor or Studio Editor.",
+    "article_ids": [
+      "869c8a200a23aa567dbb783a8461a4f0857ee2ffeb38b296560268911e83b2cc"
+    ]
+  },
+  {
+    "question_id": 31,
+    "question": "Can you assist me with issuing a refund for a recurring payment a customer made via Wix Payments?",
+    "answer": "To issue a refund for a recurring payment, you can follow the steps in the article 'Wix Payments: Refunding Customers'. First, go to your site's dashboard, then click on the payment to refund, and click Refund. Alternatively, you can also issue a refund through the Wix app by tapping on the payment to refund and tapping Refund. You can also add a note and enter the refund amount.",
+    "article_ids": [
+      "c8a54de5b540e9832be6e6468b5e498d532df9ea6af16ae83fcdcd15647e4c73",
+      "8cb92704d3a87aa92be4860f006c3f7a959143b5f8cf4f962940508288b0dc04"
+    ]
+  },
+  {
+    "question_id": 32,
+    "question": "Since my other business is shutting down and no longer generating revenue, I�d like to replace my current premium domain with a new one I�ve already purchased. I haven�t linked the new domain to my Wix account yet, so I need to know if my existing subscription can be smoothly transferred once it�s connected.",
+    "answer": "Yes, you can choose to transfer your Premium services along with your Premium site when transferring from one Wix account to another. Additionally, you can transfer a domain from one account to another without transferring the site, which would allow you to connect your new domain to your Wix account without affecting your existing subscription.",
+    "article_ids": [
+      "78dc0abf7cd09064c04990aea88a340dffa118def85ee43bf18ec4eb315d47fe"
+    ]
+  },
+  {
+    "question_id": 33,
+    "question": "How can I replace the home page on my current site with the one from my copy site?",
+    "answer": "To replace the home page on your current site with the one from your copy site, follow the steps from the \"Wix Editor: Getting a New Template for Your Site\" article: Open your copy site's Editor, click the home page element, right-click and select Copy, or press Ctrl+C (Cmd+C on a Mac). Then, open your current site's Editor and paste the copied home page element by pressing Ctrl+V (Cmd+V on a Mac) on the relevant page.",
+    "article_ids": [
+      "a58c7cf097e081353986990a4ed90f8045245be5295358d7e81a7475f1204e09",
+      "da2dea4c3119a1a60712c89c0a28e6364574434e36bf8a40621a5f4af08da9a8"
+    ]
+  },
+  {
+    "question_id": 34,
+    "question": "I want to transfer my domain to another host.",
+    "answer": "To initiate the transfer, click Transfer Domain, then click I Still Want to Transfer. A transfer authorization code (EPP code) will be sent to your domain's registrant contact email address. Once you receive the code, follow the instructions from your new domain host to transfer your domain. You can use whois.com to confirm the transfer status after your new host enters the EPP code.",
+    "article_ids": [
+      "5097c7944bbd290a11bf9dbf7624d475139d109ed0b33bc0449f53e8583be1f3",
+      "9fc70d88423ae68403ccb81a8aac36ddb5fd9a7ac9d57c35ba163e3dcb841417"
+    ]
+  },
+  {
+    "question_id": 35,
+    "question": "I want to unfreeze the header on my Wix site.",
+    "answer": "To unfreeze your header, click the header, then click the Settings icon and select \"Scrolls with site.\"",
+    "article_ids": [
+      "83dafaa7fb8598367f32ef2d9fb39c1aa49650ca2f64f1509f7823fc117b664a",
+      "d7113791e44cd37735438840a7ffa14c24a38e862b214af542841a649b658fbc"
+    ]
+  },
+  {
+    "question_id": 36,
+    "question": "\"How can I change the image that shows up when I share my website link through the editor?",
+    "answer": "To change the image, upload a new image by clicking Upload Image, then select it or upload a new one by clicking + Upload Media. After that, click Add to Page and finally, publish your site.",
+    "article_ids": [
+      "7a2109a7643cefe52eaad4779d868dd6fc845b8ab32bc8f131c4c63d53cb7456"
+    ]
+  },
+  {
+    "question_id": 37,
+    "question": "I would like to change my billing cycle from 2 years to monthly payments.",
+    "answer": "If you switch to a longer plan cycle, the upgrade takes effect immediately and you will receive the cost benefits of the new plan. However, if you switch to a monthly payment plan from a 2-year plan, you will need to check the available options and choose the one that best suits your needs. To change your subscription period, go to Premium Subscriptions in your Wix account, click the More Actions icon next to the relevant plan, and click Change Billing Cycle.",
+    "article_ids": [
+      "c5d82d4a0741f072da98db371148bfb349e37561fd94b32c1326dd77d44a4ca0"
+    ]
+  },
+  {
+    "question_id": 38,
+    "question": "How can I download the website traffic reports covering the period from December 15 to January 15?",
+    "answer": "To download website traffic reports, go to the Reports page under Analytics in your site's dashboard and view the reports in the Stores section.",
+    "article_ids": [
+      "44ac80104f2840a040407f38c3c6ed70d6b93277419d8a5b16d34d60ed86423b",
+      "33dfa4eb3abc1c459f4b8f24cb14757f39c1b9c7c13f598cf904b9d395cc6970"
+    ]
+  },
+  {
+    "question_id": 39,
+    "question": "Can you tell me how many variations Wix allows for each product?",
+    "answer": "Up to 1,000 variants per product.",
+    "article_ids": [
+      "80f713366c2599da0c718797a8174799885289c8c050fccccb21442a90f0c03a"
+    ]
+  },
+  {
+    "question_id": 40,
+    "question": "How many websites am I allowed to create?",
+    "answer": "There is no specific information about the number of websites you are allowed to create. However, the second article seems to be incomplete. The first article does not provide any information about the number of websites allowed, but the second article seems to be cut off, and its content is not available.",
+    "article_ids": [
+      "1d9d696fc7b02666984ce70a49e3b106ce8bf6f4fefe351d2cd4d1ec98253aac",
+      "78dc0abf7cd09064c04990aea88a340dffa118def85ee43bf18ec4eb315d47fe"
+    ]
+  },
+  {
+    "question_id": 41,
+    "question": "How can I add a policy agreement checkbox to the checkout process in Wix Stores?",
+    "answer": "To enable the policy agreement checkbox, click the Policy agreement checkbox toggle to turn it on. Optionally, select the Checked by default checkbox if you want the agreement checked by default.",
+    "article_ids": [
+      "2dc662f80a2af9aa209981a6aba1962f140573cba262184f4240b67a1d26772a",
+      "24855adcdbccf625ff56d2f28a796ba54e56a3b4b8258fd08c77cf03aff2ee6f"
+    ]
+  },
+  {
+    "question_id": 42,
+    "question": "How can I view the items my customers added to their carts and track how those items were sold?",
+    "answer": "You can view items added to carts by using the Abandoned Carts Summary report, which allows you to study your abandoned and recovered carts in detail.",
+    "article_ids": [
+      "3c497f685ef01dea8fc0e5b2e4f848ed5306b1ebe2c6b291477269a4266d6d98",
+      "33dfa4eb3abc1c459f4b8f24cb14757f39c1b9c7c13f598cf904b9d395cc6970"
+    ]
+  },
+  {
+    "question_id": 43,
+    "question": "What is the price for a single Business Starter email account on Google Workspace?",
+    "answer": "The price for a single Business Starter email account on Google Workspace is not explicitly stated in the provided context. However, it is mentioned that email prices depend on a few factors, including the Google Workspace plan you choose.",
+    "article_ids": [
+      "bb528ecfbf28534c702f7e30e97e1709741bb421299f376de6cb2bc8d8226fc4"
+    ]
+  },
+  {
+    "question_id": 44,
+    "question": "I would like to unpublish my site.",
+    "answer": "To unpublish your site, you can either permanently or temporarily remove it from public access. You can do this by following the steps in the Wix Editor: Open your site, select Site in the top toolbar, and click Unpublish Site, then confirm. Alternatively, you can go to Settings in your site's dashboard, click Website settings, and click Unpublish to confirm. After unpublishing, you can republish your site at any time if needed.",
+    "article_ids": [
+      "0cb65c6c64d2b1d3c54f04b08cd7c801334d1984fc5f07e6e1396b12fb9e1a08"
+    ]
+  },
+  {
+    "question_id": 45,
+    "question": "I would like to view my invoices.",
+    "answer": "You can view a specific invoice by going to the relevant order in the Orders tab and clicking View Invoice. Alternatively, you can also view your invoices in the Invoices tab in your site's dashboard.",
+    "article_ids": [
+      "4c851bd1efd1009bb75a387d406fb7914e906fda9016127529184916bd23aaf9",
+      "040613a5d53923efc2955eb8cfaf4573d7543dd0236bf90be63e40613359e4cf"
+    ]
+  },
+  {
+    "question_id": 46,
+    "question": "I'm working on redesigning the product page in my Wix Store and need help customizing the layout, image presentation, and button text.",
+    "answer": "To customize the layout, you can select an element and click the Settings, Design, or Layout option. To customize the image presentation, you can use the hundreds of stunning, customizable elements available in the Wix Editor.",
+    "article_ids": [
+      "e4b87cd9f38d652e0a018619be5ab7f6065f07e1bd2556d629fb34e693feff91",
+      "31b175af682a7a0437661ebdca352fb3a8bb648ca4b2c165ea92f9b6dc26b71f"
+    ]
+  },
+  {
+    "question_id": 47,
+    "question": "How can I customize my wishlist page?",
+    "answer": "To customize your wishlist page, click the My Wishlist page in the Editor, then click Settings, and finally use the available options to make the changes you want.",
+    "article_ids": [
+      "e4b87cd9f38d652e0a018619be5ab7f6065f07e1bd2556d629fb34e693feff91",
+      "13b7554664bd39da1825c1d396cefbb0afd2d9989c1a15659dd158b0a46b916c"
+    ]
+  },
+  {
+    "question_id": 48,
+    "question": "I'd like to customize how my products are arranged and displayed within a grid gallery.",
+    "answer": "To customize a Grid Gallery, you can choose to customize the Grid Gallery to get the right look and feel for your store. This includes selecting the number of columns, adding images and text, and adjusting layout settings to arrange and display your products as desired.",
+    "article_ids": [
+      "1c468e44c3b2e17cc74bea4b83e6037bfd26c1b527d04f9641dd61c8fe54f551"
+    ]
+  },
+  {
+    "question_id": 49,
+    "question": "As a sole trader based in the UK, which account type would be most suitable for my needs?",
+    "answer": "A business account is most suitable for a sole trader in the UK, as you will need to submit a Unique Taxpayer Reference (UTR) number as well as a business bank account when setting up your Wix Payments account.",
+    "article_ids": [
+      "49d9e88fadbf11fa4e685c847590078ff9394c2fe7566094f504f53ca4aca465"
+    ]
+  }
+]

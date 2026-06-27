@@ -1,0 +1,166 @@
+{
+  "project": "hackathon2-the-nexus-core",
+  "generated_on": "2025-10-14",
+  "summary": "Design overview for a Retrieval-Augmented Generation (RAG) pipeline: preprocessing, chunking, indexing, embedding, and retrieval. Includes design decisions, cost analysis, trade-offs, limitations, and future improvements.",
+  "architecture": {
+    "description": "Linear RAG flow: preprocessing -> chunking -> embedding -> vector store indexing -> retrieval -> answer generation. Components can be run offline (preprocessing/indexing) or online (retrieval/answer gen).",
+    "flow": [
+      "1. Data ingestion: load raw documents (JSONL supported) using `code/src/documents_loader.py` (function `loadDocumentsWithLangChainModel`).",
+      "2. Chunking: split loaded `langchain.schema.Document` objects into chunks using `code/src/chunker.py` (class `DocumentChunker`).",
+      "3. Embedding & Indexing: create embeddings via `code/src/embedder.py` (class `Embedder`) and build a FAISS-backed LangChain vector store. The Embedder supports multiple providers: OpenAI, Cohere, Voyage, and local sentence-transformers.",
+      "4. Retrieval: use `code/src/retriever.py` (class `Retriever`) which wraps a LangChain FAISS vectorstore and exposes `retrieve(query, top_k)` that returns similarity search results with scores.",
+      "5. Answer generation / orchestration: `code/src/rag_pipeline.py` (class `RAGPipeline`) composes the retriever and an LLM (uses `ChatGroq` by default in the repository) to generate final answers. The `rag-appmain.py` script wires the end-to-end flow and calls `RAGPipeline.process_questions` for batch evaluation.",
+      "6. Artifacts: outputs such as `artifacts/results.json` are produced by `rag-appmain.py` when running the sample pipeline over `code/src/data/questions.csv`."
+    ],
+    "diagram_ascii": "\n[Raw docs] -> [Preprocessing] -> [Chunking] -> [Batched Embedding] -> [Vector Store (FAISS/local or cloud)] -> [Retrieval (k-NN + rerank)] -> [LLM Answer Gen]\n"
+  },
+  "design_decisions": {
+    "chunking_strategy": {
+  "approach": "Configurable character / recursive splitter with overlap (semantic or fixed)",
+  "details": "The project implements `DocumentChunker` which supports `method`='fixed' (CharacterTextSplitter) or 'semantic' (RecursiveCharacterTextSplitter). The chunk size and overlap are configurable (defaults used in examples: chunk_size=500, chunk_overlap=200). Original document metadata is preserved on each chunk.",
+  "rationale": "Chunk size and overlap are chosen to balance local context with LLM prompt token budgets. Use larger chunks for shorter docs or when preserving context across paragraphs is important; overlap helps retrieval when answers cross boundaries.",
+      "edge_cases": [
+        "Very short documents: keep whole doc as single chunk.",
+        "Very long contiguous code blocks or tables: detect and treat as separate chunk types; consider storing original format or extracting text and schema metadata.",
+        "Non-English docs: apply language-specific tokenization and adjust chunk size accordingly."
+      ]
+    },
+    "vector_store_selection": {
+      "chosen": "FAISS (local via LangChain FAISS wrapper) with option for cloud-hosted vector DB (e.g., Pinecone, Milvus, or Weaviate)",
+      "rationale": "FAISS is fast, well-supported, offline-friendly, and low-cost for local experimentation. Cloud vector databases provide managed scaling, persistence, and filters but add operational cost. Start with FAISS for prototyping and move to cloud DB for production.",
+  "integration_notes": "The current code uses LangChain's FAISS wrapper. The `Embedder` exposes `save_vectorstore` and `load_vectorstore` helpers which call FAISS save/load primitives. For production, add a durable metadata store (SQLite or a separate docstore) and an adapter layer to swap cloud vector DBs.",
+      "tradeoffs": "Local FAISS: cheap and low-latency for small datasets but lacks multi-node scale and managed backups. Cloud: scalable but costs grow with queries and storage."
+    },
+    "embedding_model_choice": {
+      "recommended": "OpenAI text-embedding-3-* or local sentence-transformers depending on cost and infra. The repo supports providers: 'openai', 'cohere', 'voyage', and 'sentence_transformers' (local).",
+      "rationale": "text-embedding-3-large offers strong semantic performance for English and multi-lingual content. For tighter on-prem control, use sentence-transformers (all-MiniLM or all-mpnet) or LLM-based open models on GPUs.",
+      "cost_vs_quality": "High-quality cloud embeddings cost more but usually reduce downstream retrieval errors (fewer LLM calls and cheaper overall). Local cheaper models cut API cost but may reduce accuracy.",
+      "batched_embedding": "Embedder implements a caching layer and an embedding interface. When using cloud providers, batch requests and add exponential backoff and retry. For sentence-transformers (local), use model.encode batching and multiple workers as needed."
+    },
+    "retrieval_approach": {
+  "base": "k-NN search (LangChain FAISS similarity search) to return top-K candidates. FAISS index type is chosen via Embedder (flat/hnsw/ivf).",
+  "reranking": "Not implemented in the current codebase; recommended future improvement: add a cross-encoder or semantic re-ranker to improve final precision.",
+      "context_assembly": "Use MMR (Maximal Marginal Relevance) to balance relevance and diversity when selecting passages to include in the LLM prompt. Maintain token budget for the LLM prompt and truncate lower-scoring passages when necessary.",
+      "parameters": {
+        "default_k": 50,
+        "rerank_top_n": 5,
+        "mmr_lambda": 0.7
+      }
+    }
+  },
+  "operational_patterns": {
+    "batched_embedding_generation": {
+      "strategy": "Create batches of documents/ chunks and call the embedding endpoint per batch. For local models, run multiple workers to saturate the GPU. For cloud APIs, choose batch sizes that fit the API input token limits and avoid timeouts.",
+      "implementation_notes": "The `Embedder` includes a simple in-memory cache, and builds a LangChain FAISS vectorstore via `embed_documents(documents, index_type)`. For production, implement an async queue, batch grouping, and atomic upsert to avoid partial-index states.",
+      "failure_handling": "Retry with exponential backoff for transient failures. If a single chunk repeatedly fails, log and optionally skip but flag for review. Use idempotent upserts to avoid duplicate entries."
+    },
+    "cost_optimization_and_resource_management": {
+      "proposals": [
+        "Use smaller embedding models for initial indexing and upgrade frequently-accessed documents to higher-quality embeddings on demand (lazy re-embedding).",
+        "Cache query embeddings for repeated queries within a time window.",
+        "Limit the number of passages sent to the LLM via re-ranking and MMR.",
+        "Use quantization (e.g., 8-bit PQ) and compressed indices for FAISS to save memory and storage while keeping acceptable retrieval accuracy.",
+        "Schedule heavy embedding/indexing jobs during off-peak hours and use spot/preemptible instances for batch jobs.",
+        "Monitor usage and set budgets/alerts for cloud API spend."
+      ]
+    }
+  },
+  "api_usage_and_cost_analysis": {
+    "apis": [
+      {
+        "name": "OpenAI Embeddings (text-embedding-3-*) or other provider",
+        "purpose": "Generate dense vector embeddings for chunks and queries",
+        "cost_estimate_assumptions": {
+          "dataset_size_docs": 10000,
+          "avg_chunks_per_doc": 6,
+          "total_chunks": 60000,
+          "tokens_per_chunk": 250
+        },
+        "estimated_calls_and_cost": {
+          "embedding_calls": "60000 chunks batched; if batched 50 per call => 1200 API calls",
+          "cost_per_1k_tokens_or_call": "Assume $0.12 per 1k tokens (model dependent) or $0.0004 per embedding (example) - real costs must be replaced with current vendor pricing",
+          "estimated_cost_range": "$50 - $1200 depending on model/pricing and batch efficiency"
+        },
+        "optimization_strategies": [
+          "Batch requests to reduce per-call overhead.",
+          "Use smaller embedding models for low-value docs.",
+          "Re-embed only changed/new documents during incremental updates."
+        ]
+      },
+      {
+        "name": "Groq Chat (ChatGroq) used in this repo",
+        "purpose": "Generate final answers using retrieved context and prompt",
+        "notes": "The repo's `RAGPipeline` uses `langchain_groq.ChatGroq` as the default LLM wrapper and expects `groq_api_key` to be provided via env or constructor.",
+        "cost_estimate_assumptions": {},
+        "estimated_cost": {},
+        "optimizations": [
+          "Use shorter prompts and concise system instructions.",
+          "Cache LLM responses for identical queries.",
+          "Use smaller cheaper LLM for straightforward Q&A and escalate to expensive models for complex queries."
+        ]
+      },
+      {
+        "name": "OpenAI / other LLMs for answer generation",
+        "purpose": "Generate final answers using retrieved context and prompt",
+        "cost_estimate_assumptions": {
+          "avg_queries_per_month": 10000,
+          "avg_tokens_per_request_including_response": 500
+        },
+        "estimated_cost": {
+          "per_call": "Assume $0.03 - $0.18 per request depending on model size and pricing",
+          "monthly": "$300 - $1,800 for 10k requests (very approximate)"
+        },
+        "optimizations": [
+          "Use shorter prompts and concise system instructions.",
+          "Cache LLM responses for identical queries.",
+          "Use smaller cheaper LLM for straightforward Q&A and escalate to expensive models for complex queries."
+        ]
+      }
+    ],
+    "notes": "All cost estimates are placeholders — replace with current vendor pricing and region-specific costs. Consider volume discounts, committed usage, or private-hosted models to reduce costs."
+  },
+  "tradeoffs": {
+    "accuracy_vs_speed_vs_cost": [
+      "Higher-quality embeddings and larger LLMs increase accuracy but also increase per-request costs and latency.",
+      "Using local smaller models reduces API costs but may require infra (GPUs) and ops work and can decrease retrieval quality.",
+      "Aggressive quantization and index compression lowers storage and memory but can hurt retrieval accuracy, particularly for near-duplicate passages."
+    ],
+    "recommended_balances": "Start with cloud embeddings + local FAISS for prototyping. Use small-to-medium LLMs for most queries and route complex ones to large models. Re-rank with a cheap cross-encoder if high precision is required."
+  },
+  "limitations_and_failure_modes": {
+  "known_limitations": [
+      "Seed data quality: garbage in → garbage out. If documents are noisy or OCR is poor, retrieval suffers.",
+      "Domain shift: embeddings trained on general data may underperform on niche domains without fine-tuning.",
+      "Latency: large indices and heavy re-ranking increase query latency.",
+      "Cost unpredictability: LLM API usage can spike unexpectedly without safeguards.",
+      "Privacy: sending sensitive data to cloud APIs requires compliance checks and possibly on-prem models."
+    ],
+    "failure_modes": [
+      "Partial indexing due to crashes — mitigated by idempotent upserts and atomic write patterns.",
+      "Rate limits and API throttling — mitigated by retry/backoff and batching.",
+      "Model hallucination — mitigate by grounding with retrieved passages and using conservative prompting and answer attribution.",
+      "Stale index: new documents not searchable until re-embedding — mitigate with incremental embedding pipelines and near-real-time workers."
+    ]
+  },
+  "future_improvements": {
+      "short_term": [
+      "Implement cross-encoder re-ranker for top candidates to improve precision.",
+      "Add monitoring and observability for query latency, top-k hit-rate, and cost per query.",
+      "Add automated tests for chunking correctness and embedding stability."
+    ],
+    "medium_term": [
+      "Hybrid index: combine sparse (BM25) + dense retrieval for better recall at lower cost.",
+      "Active learning: sample low-confidence queries for human labeling and re-training embeddings or prompts.",
+      "Smart re-embedding: schedule re-embedding for frequently-accessed docs with higher-quality models."
+    ],
+    "long_term": [
+      "Fine-tune domain-specific embedding models or host a private embedding service.",
+      "Multi-lingual and multi-modal (image + text) retrieval support.",
+      "Autoscaling vector store in production with hot/cold tiers for cost-effective storage."
+    ]
+  },
+  "assumptions": {
+    "tokenization": "A token budget of 200-400 tokens approximates 150-300 words depending on tokenizer. Adjust based on actual tokenizer used by embedding/LLM provider.",
+    "pricing": "All pricing figures are illustrative. Replace with up-to-date vendor pricing."
+  }
+}
